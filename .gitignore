@@ -1,0 +1,84 @@
+# ─────────────────────────────────────────────────────────────────────
+# .gitignore — LinkScanner v2.0
+# ─────────────────────────────────────────────────────────────────────
+
+# ── RAHASIA / KONFIGURASI SENSITIF ──────────────────────────────────
+# File ini berisi token Telegram, API key, dll — JANGAN pernah di-commit
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# ── HASIL SCAN (DATA SENSITIF) ───────────────────────────────────────
+# Laporan scan berisi URL kampus, temuan anomali, dan data internal
+# Jangan upload ke GitHub — bisa dimanfaatkan pihak lain
+results/
+*.json
+*.csv
+!requirements*.txt
+
+# ── PYTHON RUNTIME ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+
+# ── VIRTUAL ENVIRONMENT ─────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ── DISTRIBUSI / BUILD ──────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+.eggs/
+
+# ── TESTING & COVERAGE ──────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# ── IDE & EDITOR ─────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── LOG & TEMPORARY ─────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+*.backup
+*.orig
+
+# ── FILE INPUT YANG MUNGKIN BERISI DATA SENSITIF ────────────────────
+# File list URL target — mungkin berisi domain internal kampus
+# Hapus comment (#) di bawah jika ingin ikut di-ignore
+# links.txt
+# links_internal.txt
+# links_publik.txt
+
+# ── KHUSUS LINKSCANNER ──────────────────────────────────────────────
+# Cache sandwich reader
+.sandwich_cache/
+# File besar yang didownload saat scan
+downloads/
+# Output demo sementara
+demo_output/
